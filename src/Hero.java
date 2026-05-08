@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 public class Hero {
 
     private int heroHP;
@@ -10,18 +11,25 @@ public class Hero {
         this.heroDamage = heroDamage;
         this.x = 0;
         this.y = 0;
+        this.inventory = new ArrayList<>();
     }
+    private ArrayList<Item> inventory;
+    private Weapon equippedWeapon;
+    private Armor equippedArmor;
+    private int gold;
 
     public int getHeroHP() {
-        return heroHP;
+        int bonus = (equippedArmor != null) ? equippedArmor.getHpBonus() : 0;
+        return heroHP + bonus;
     }
 
-    public void setHeroHP(int heroHP) {
-        this.heroHP = heroHP;
+    public void setHeroHP(int hp) {
+        this.heroHP = hp;
     }
 
     public int getHeroDamage() {
-        return heroDamage;
+        int bonus = (equippedWeapon != null) ? equippedWeapon.getDamageBonus() : 0;
+        return heroDamage + bonus;
     }
 
     public int getX() {
@@ -32,7 +40,29 @@ public class Hero {
         return y;
     }
 
-    // ✅ THIS is required for your Dungeon class
+    public ArrayList<Item> getInventory() {
+        return inventory;
+    }
+    public void equipWeapon(Weapon weapon) {
+        equippedWeapon = weapon;
+    }
+
+    public void equipArmor(Armor armor) {
+        equippedArmor = armor;
+    }
+    public void addItem(Item item) {
+        inventory.add(item);
+        System.out.println(item.getName() + " added to inventory.");
+    }
+
+    public void addGold(int amount) {
+        gold += amount;
+        System.out.println("Picked up " + amount + " gold. Total: " + gold);
+    }
+
+    public int getGold() {
+        return gold;
+    }
     public void move(int dx, int dy) {
         x += dx;
         y += dy;
@@ -40,6 +70,4 @@ public class Hero {
         System.out.println("Hero moved to (" + x + ", " + y + ")");
     }
 
-    public void move(String move) {
-    }
 }

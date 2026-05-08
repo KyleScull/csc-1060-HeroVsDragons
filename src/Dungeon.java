@@ -16,6 +16,32 @@ class Dungeon {
         return dragons;
     }
 
+    public void printMap(Hero hero, Dragon[] dragons) {
+        for (int y = size - 1; y >= 0; y--) {
+            for (int x = 0; x < size; x++) {
+
+                if (hero.getX() == x && hero.getY() == y) {
+                    System.out.print("H "); // Hero
+                }
+                else {
+                    boolean printedDragon = false;
+
+                    for (Dragon d : dragons) {
+                        if (d.getDragonHP() > 0 && d.getX() == x && d.getY() == y) {
+                            System.out.print("D "); // Dragon
+                            printedDragon = true;
+                            break;
+                        }
+                    }
+
+                    if (!printedDragon) {
+                        System.out.print(". "); // empty space
+                    }
+                }
+            }
+            System.out.println();
+        }
+    }
     public void moveHero(Hero hero, Scanner scanner) {
         System.out.println("Move: W(up), S(down), A(left), D(right)");
         String move = scanner.next();

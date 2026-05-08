@@ -8,6 +8,11 @@ class BattleEngine {
         dragon.setDragonHP(dragon.getDragonHP() - damage);
 
         System.out.println("You hit Dragon " + (index + 1) + " for " + damage);
+        if (dragon.getDragonHP() <= 0) {
+            System.out.println("Dragon defeated!");
+
+            dragon.dropLoot(hero);
+        }
     }
 
     public void dragonAttack(Hero hero, Dragon dragon, int index) {

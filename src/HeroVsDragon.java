@@ -185,7 +185,7 @@ public class HeroVsDragon {
             for (int i = 0; i < dragons.length; i++) {
                 System.out.println("Dragon " + (i + 1) + " HP: " + dragons[i].getDragonHP());
             }
-
+            dungeon.printMap(hero,dragons);
 
             if (hero.getHeroHP() <= 0) {
                 heroWins = false;
@@ -206,9 +206,8 @@ public class HeroVsDragon {
             }
 
 
-            System.out.print("\nMove (W/A/S/D): ");
-            String move = scanner.next();
-            hero.move(move);
+            dungeon.moveHero(hero, scanner);
+
 
             System.out.println(dragonArt1);
             System.out.println(dragonArt2);
